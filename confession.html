@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Loony ❤️ | My Promise</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="confession-page">
+    <!-- Animated Background -->
+    <div class="background"></div>
+    
+    <!-- Floating "Naserian" texts -->
+    <div id="floatingNames"></div>
+    
+    <!-- Main Container -->
+    <div class="confession-container">
+        <div class="confession-card">
+            <!-- Header -->
+            <div class="confession-header">
+                <h1 class="confession-title">Hey Christine! 💬</h1>
+                <div class="emoji-fail">
+                    <span class="emoji">😂</span>
+                    <p class="emoji-text">Looks like I still haven't learnt how to use emojis properly!</p>
+                </div>
+            </div>
+            
+            <!-- Message Box -->
+            <div class="message-box">
+                <!-- Part 1 -->
+                <div class="message-part">
+                    <p class="message-text">
+                        But maybe you haven't noticed...
+                    </p>
+                    <p class="highlight-message">
+                        <i class="fas fa-star"></i> You've made me the happiest man alive. <i class="fas fa-star"></i>
+                    </p>
+                </div>
+                
+                <!-- Part 2 -->
+                <div class="message-part">
+                    <p class="message-text">
+                        I'm still in a moment of shock. Did it realy happen?😲.
+                    </p>
+                </div>
+                
+                <!-- Part 3 -->
+                <div class="message-part">
+                    <p class="message-text">
+                        I don't know if I make you feel the same way,
+                        but I promise you one thing:
+                    </p>
+                </div>
+                
+                <!-- Promise Box -->
+                <div class="promise-box">
+                    <h3><i class="fas fa-heart-circle-check"></i> My Promise to You 💝</h3>
+                    <p class="promise-text">
+                        I will keep learning and be a better person day by day.
+                    </p>
+                </div>
+                
+                <!-- Special Ending -->
+                <div class="special-ending">
+                    <p class="ending-line">For You</p>
+                    <p class="ending-line">For All of Us</p>
+                    <p class="ending-line">For All Time</p>
+                    <p class="ending-line highlight-ending">Always ❤️</p>
+                </div>
+                
+                <!-- Signature -->
+                <div class="signature-box">
+                    <p class="thankyou-text">
+                        Thank you, Tata Adriel. 💌
+                    </p>
+                    <h2 class="love-you">
+                        <i class="fas fa-heart"></i> I LOVE YOU <i class="fas fa-heart"></i>
+                    </h2>
+                    <p class="signature">
+                        - Adios Muchachos Peace
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="action-btn back-btn" onclick="window.history.back()">
+                    <i class="fas fa-arrow-left"></i> Back to Proposal
+                </button>
+                <button class="action-btn replay-btn" onclick="location.reload()">
+                    <i class="fas fa-redo"></i> See Again
+                </button>
+            </div>
+            
+            <!-- Floating Hearts -->
+            <div class="floating-hearts">
+                <div class="float-heart">💖</div>
+                <div class="float-heart">💕</div>
+                <div class="float-heart">💘</div>
+                <div class="float-heart">💝</div>
+                <div class="float-heart">💓</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Fireworks Container -->
+    <div id="fireworks"></div>
+    
+    <!-- Audio for celebration -->
+    <audio id="celebrationSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-happy-crowd-laugh-464.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script>
+        // Celebration script for confession page
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Create floating "Naserian" texts
+            const floatingNames = document.getElementById('floatingNames');
+            const colors = ['#ff1493', '#00ffff', '#ffff00', '#00ff00', '#ff69b4', '#ff69b4', '#ffffff'];
+            
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => {
+                    const name = document.createElement('div');
+                    name.className = 'floating-name';
+                    name.textContent = 'Naserian';
+                    name.style.left = Math.random() * 100 + 'vw';
+                    name.style.top = Math.random() * 100 + 'vh';
+                    name.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    name.style.fontSize = (Math.random() * 35 + 25) + 'px';
+                    name.style.animationDuration = (Math.random() * 25 + 20) + 's';
+                    name.style.animationDelay = Math.random() * 10 + 's';
+                    floatingNames.appendChild(name);
+                }, i * 200);
+            }
+            
+            // 2. Create fireworks
+            const fireworks = document.getElementById('fireworks');
+            
+            function createFirework(x, y) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = x + 'px';
+                firework.style.top = y + 'px';
+                
+                const colors = ['#ff1493', '#ff69b4', '#ffff00', '#00ffff', '#00ff00'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                firework.style.backgroundColor = color;
+                firework.style.boxShadow = `0 0 20px ${color}`;
+                
+                fireworks.appendChild(firework);
+                
+                // Explode into particles
+                for (let i = 0; i < 15; i++) {
+                    setTimeout(() => createParticle(x, y, color), i * 40);
+                }
+                
+                // Remove after 1.5 seconds
+                setTimeout(() => firework.remove(), 1500);
+            }
+            
+            function createParticle(x, y, color) {
+                const particle = document.createElement('div');
+                particle.className = 'firework';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.backgroundColor = color;
+                particle.style.width = '4px';
+                particle.style.height = '4px';
+                
+                fireworks.appendChild(particle);
+                
+                // Animate particle
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 3 + 1;
+                let posX = x;
+                let posY = y;
+                let opacity = 1;
+                
+                function animate() {
+                    posX += Math.cos(angle) * speed;
+                    posY += Math.sin(angle) * speed;
+                    opacity -= 0.03;
+                    
+                    particle.style.left = posX + 'px';
+                    particle.style.top = posY + 'px';
+                    particle.style.opacity = opacity;
+                    
+                    if (opacity > 0) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        particle.remove();
+                    }
+                }
+                
+                animate();
+            }
+            
+            // 3. Initial celebration fireworks
+            function startCelebration() {
+                // Play celebration sound
+                try {
+                    const audio = document.getElementById('celebrationSound');
+                    audio.volume = 0.3;
+                    audio.play().catch(e => console.log("Audio autoplay prevented"));
+                } catch (e) {}
+                
+                // Big fireworks burst
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => {
+                        const x = Math.random() * window.innerWidth;
+                        const y = Math.random() * window.innerHeight;
+                        createFirework(x, y);
+                    }, i * 150);
+                }
+                
+                // Continuous smaller fireworks
+                setInterval(() => {
+                    if (Math.random() > 0.5) {
+                        const x = Math.random() * window.innerWidth;
+                        const y = Math.random() * window.innerHeight;
+                        createFirework(x, y);
+                    }
+                }, 2000);
+            }
+            
+            // 4. Start celebration
+            setTimeout(startCelebration, 500);
+            
+            // 5. Animate "I LOVE YOU" text
+            const loveText = document.querySelector('.love-you');
+            setInterval(() => {
+                loveText.style.transform = loveText.style.transform === 'scale(1.1)' ? 'scale(1)' : 'scale(1.1)';
+            }, 800);
+            
+            // 6. Animate special ending
+            const endingLines = document.querySelectorAll('.ending-line');
+            endingLines.forEach((line, index) => {
+                setTimeout(() => {
+                    line.style.opacity = '1';
+                    line.style.transform = 'translateY(0)';
+                }, 1000 + (index * 300));
+            });
+        });
+    </script>
+</body>
+</html>
